@@ -1,0 +1,1 @@
+export const MONTHLY_SUBSCRIPTION_KES = 1500;
