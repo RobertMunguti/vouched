@@ -3,15 +3,14 @@ import { toast } from "sonner";
 import { canSeeContact } from "./rules";
 import type { ListingStatus, MockDb, Profile, Role } from "./types";
 
-// Base URL of the PHP API (XAMPP locally, or your hosting URL). Set VITE_API_URL in .env to override.
+// The API is a Vercel serverless function on the same domain (api/app.ts), so no CORS and cookies just work.
+// Set VITE_API_URL only if you host the API somewhere else.
 const API_URL: string =
-  (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.["VITE_API_URL"] ?? "http://localhost/vouched-api";
-
-const AUTH_ACTIONS = new Set(["register", "register-pro", "verify", "login", "logout", "request-reset", "reset-password"]);
+  (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.["VITE_API_URL"] ?? "/api";
 
 async function api<T = Record<string, unknown>>(action: string, body?: unknown): Promise<T> {
-  const file = AUTH_ACTIONS.has(action) ? "auth.php" : "api.php";
-  const init: RequestInit = { credentials: "include" }; // sends the PHP session cookie
+  const file = "app";
+  const init: RequestInit = { credentials: "include" }; // sends the login cookie
   if (body !== undefined) {
     init.method = "POST";
     init.headers = { "Content-Type": "application/json" };
